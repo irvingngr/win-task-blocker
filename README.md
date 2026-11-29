@@ -16,6 +16,12 @@
   <img src="https://img.shields.io/badge/License-MIT-FBBF24?style=flat-square" alt="MIT License" />
 </p>
 
+<p align="center">
+  <a href="https://ko-fi.com/irvingngr" target="_blank">
+    <img src="https://img.shields.io/badge/☕%20Support%20me%20on%20Ko--fi-5864FF?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi" />
+  </a>
+</p>
+
 ---
 
 ## ✨ Key Features
