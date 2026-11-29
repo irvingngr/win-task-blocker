@@ -49,9 +49,6 @@ public partial class MainWindow : Window
         _isWindowsStartupLaunch = isWindowsStartupLaunch;
         _splash = splash;
 
-        // Keep window completely invisible while initializing, binding, and laying out UI content
-        Opacity = 0;
-
         InitializeComponent();
         _engine = new ProcessBlockerEngine(_configService.LogFilePath);
         _engine.ProcessBlocked += OnProcessBlocked;
@@ -115,6 +112,10 @@ public partial class MainWindow : Window
         RebuildQuickProfilesSidebar();
 
         // 5. Bind preferences & apply saved Crystal Opacity + Crystal Theme (and dynamic accent colors)
+        bool startMinimized = (_isWindowsStartupLaunch && _persistedState.Preferences.StartMinimizedOnWindowsStartup) ||
+                              (!_persistedState.Preferences.ShowInForegroundOnStart && _isWindowsStartupLaunch);
+        _isWindowRevealed = !startMinimized;
+
         BindPreferencesToUi();
         ApplyCrystalThemeAndOpacity(_persistedState.Preferences.AccentTheme, _persistedState.Preferences.GlassOpacity, saveNow: false);
 
@@ -152,20 +153,17 @@ public partial class MainWindow : Window
 
         if (startMinimized)
         {
-            Opacity = 0;
+            _isWindowRevealed = false;
             WindowState = WindowState.Minimized;
             ShowInTaskbar = false;
             Hide();
         }
         else
         {
-            // Reveal window FIRST with Opacity = 1, then apply DWM Acrylic Blur on Render pass so transparency works reliably
             _isWindowRevealed = true;
             ShowInTaskbar = true;
-            Opacity = 1;
-            Dispatcher.InvokeAsync(
-                () => AcrylicWindowHelper.EnableAcrylicBlur(this, alphaOpacity: _pendingAcrylicAlpha, tintBgr: _pendingAcrylicTintBgr),
-                System.Windows.Threading.DispatcherPriority.Render);
+            // Re-apply DWM Acrylic Blur after initial content render so WCA_ACCENT_POLICY is preserved
+            AcrylicWindowHelper.EnableAcrylicBlur(this, alphaOpacity: _pendingAcrylicAlpha, tintBgr: _pendingAcrylicTintBgr);
         }
 
         // Close splash screen smoothly now that the complete window is visible
@@ -181,7 +179,6 @@ public partial class MainWindow : Window
     {
         _isWindowRevealed = true;
         ShowInTaskbar = true;
-        Opacity = 1;
         Show();
         if (WindowState == WindowState.Minimized)
             WindowState = WindowState.Normal;
