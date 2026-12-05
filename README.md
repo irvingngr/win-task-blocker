@@ -24,6 +24,17 @@
 
 ---
 
+> [!TIP]
+> **🚀 Looking for frequent updates and even more features? Check out [Gamer CP](https://github.com/irvingngr/gamercp)!**
+>
+> You're warmly invited to explore my other project, [**Gamer CP — Gamer Control Panel**](https://github.com/irvingngr/gamercp). It expands far beyond a process blocker—combining grouped conditional blocking, Startup & Hosts management, a real-time Hardware Monitor, an anti-cheat-safe FPS Overlay, a Firewall Blocker, and native Windows Visual Mods in one lightweight suite.
+>
+> Going forward, **Gamer CP** will receive the most frequent updates and new features. **Win Task Blocker** is **not abandoned**, though it will likely stay on its current feature set as a focused, standalone tool.
+>
+> 👉 **Explore it on GitHub:** [https://github.com/irvingngr/gamercp](https://github.com/irvingngr/gamercp)
+
+---
+
 ## ✨ Key Features
 
 1. **Real-Time Process Blocker & Predictive Search**:
